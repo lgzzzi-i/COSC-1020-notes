@@ -1,0 +1,160 @@
+---
+title: "Chapter 7 and Chapter 11"
+author: "Lila Gizzie"
+date: today
+---
+
+### Declaring stream insertion overload
+```cpp
+ostream& operator<<(ostream& os, const ocmplex& c)
+```
+
+-   first argument is reference to output stream we're printing to
+-   second argument is value we want to print
+-   return value is reerence to output stream
+    -   use os so we can use chained insertion
+
+### Implementing a stream insertion overload
+```cpp
+ostream& operator<<(ostream& os, const complex& c){
+    os << c.real << "+" << c.imag << "i";
+
+    return os;
+}
+```
+-   this function prints complex number
+
+### Overloading stream extraction
+how about stream extraction? <br>
+```cpp
+cin >> (complex) c;
+```
+Global function signature <br>
+```cpp
+istream& operator>>(istream& is, complex& c);
+```
+-   
+
+Example <br>
+```cpp
+istream& operator <<(istream& is, complex& c){
+    char trash; //this is like the header thing from projects 2-3
+
+    is >> c.real >> trash >> c.imag >> trash; //trash is technicallt taking + and i form iput buffer and storing in unsued variable
+
+    return is;
+}
+```
+-   user inputs a+bi and function takes this
+-   reads first float number
+-   ignore the literal + using trash
+-   read second float number
+-   ignore literal i using trash
+
+### Lab 4 Notes
+```cpp
+while(user_file >> new_order)
+    vector_of_orders.push_back(new_order)
+```
+-   want to have stream extraction operator compatable with objects of type new order
+
+### Pointer 
+-   programs store data in memory
+-   each byte has adress
+-   variable declaration stores data at memory address
+
+Swap Function <br>
+*   this code doesn't with <br>
+```cpp
+#include <iostream>
+using namespace std;
+
+void swap(int a, int b) {
+int temp = a;
+a = b;
+b = temp;
+}
+
+int main() {
+int x = 5;
+int y = 10;
+cout << "Before: x = " << x << ", y = " << y << endl;
+swap(x, y);
+cout << "After: x = " << x << ", y = " << y << endl;
+return 0;
+}
+```
+
+-   this code does
+```cpp
+#include <iostream>
+using namespace std;
+
+void swap(int* a, int* b) {
+int temp = *a; //need to dereference these, need to take data from y and store it in x not where a and b are pointing to
+*a = b;
+*b = temp;
+}
+
+int main() {
+int x = 5;
+int y = 10;
+cout << "Before: x = " << x << ", y = " << y << endl;
+swap(&x, &y);
+cout << "After: x = " << x << ", y = " << y << endl;
+return 0;
+}
+```
+
+-   typically care about variable's data rather than location
+-   can ask abotu variables location (memroy adress)
+    -   use accessor operator `&` before identifier to request location of that variable
+Why do we need to know address of data? <br>
+-   manipularing memory nearby address 
+-   
+-   
+
+How to keep track of memory address? <br>
+-   memory adrres typically not knowable at compile-time
+-   rather, they are kind of data: integers
+-   **pointer variable**: stores **pointervalue**, stores a memory address
+    -   get value at that address with `*`
+    -   difference from reference variable, bc reference variable holds value at that memory address whereas pointer variable holds just the memory address of that variable
+
+#### Pointer Variable Declaration
+-   pointer variables must be declared
+-   must have identifier
+-   must have type
+-   must have `*` between type and identifier
+
+```cpp
+int x = 25
+int *ptr = &x;
+```
+-   **dereference**
+-   **indirection opterator**: `*`
+
+Why use a pointer? <br>
+-   can link things together
+-   work with nearby memory addresses
+
+Dereferenced pointsers act like variables <br>
+*   can use value at that address in an expression <br>
+*   can change value at address with an assignment <br>
+
+```cpp
+char c = 'A';
+char *p = &c;
+*p = 'Z';
+cout << *p;
+```
+
+-   if want value stored at an address (working with array): `*numbers`
+    -   array access notation: `numbers[0]`
+    -   pointer flavored notation: `*numbers`
+    -   `numbers[1]` --> `*(numbers + 1)`
+
+#### Pointer Arithmetics
+-   arrays = special case of **pointer arithmetic**
+-   pointer variables in data type
+-   so arithmetic jumps ahread however many bytes the index should be

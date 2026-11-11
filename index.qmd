@@ -1,0 +1,8 @@
+---
+title: "Content"
+---
+
+-   [Fall 2026 Computer Science I](notes-page.qmd)
+-   [Fall 2026 Data Visualization](dviz.qmd)
+
+This site contains all c++ notes in ipynb for the semester

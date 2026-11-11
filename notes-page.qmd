@@ -1,0 +1,17 @@
+---
+title: "Computer Science I •• COSC-1020 - Fall 2026"
+---
+
+**Textbook**: Starting Out with C++: Early Objects, 10/e
+
+[Chapter 2](notes/chapter_2.html) 
+
+[Chapter 3](notes/chapter_3.html) 
+
+[Chapter 4](notes/chapter_4.html) 
+
+[Chapter 5](notes/chapter_5.ipynb) 
+
+[Chapter 6](notes//chapter_6.ipynb) 
+
+[Introduction to Classes (Chapter 7, Chapter 11)](notes/chapter_7.qmd)

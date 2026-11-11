@@ -1,0 +1,35 @@
+{
+  "index.qmd": {
+    "index.html": "0e8c0d6c"
+  },
+  "about.qmd": {
+    "about.html": "53b74e03"
+  },
+  "notes-page.qmd": {
+    "notes-page.html": "685ed24d"
+  },
+  "dviz.qmd": {
+    "dviz.html": "65a1b8f5"
+  },
+  "notes/chapter_5.ipynb": {
+    "chapter_5.html": "c9789256"
+  },
+  "notes/chapter_7.qmd": {
+    "chapter_7.html": "cb3e033e"
+  },
+  "notes/chapter_3.ipynb": {
+    "chapter_3.html": "12ef29f8"
+  },
+  "notes/chapter_6.ipynb": {
+    "chapter_6.html": "14d7903b"
+  },
+  "notes/chapter_2.ipynb": {
+    "chapter_2.html": "4a903ef6"
+  },
+  "notes/chatper_4.ipynb": {
+    "chatper_4.html": "df1a9fc6"
+  },
+  "notes/inclass_pseudoex.md": {
+    "inclass_pseudoex.html": "4e296a35"
+  }
+}
