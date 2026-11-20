@@ -124,12 +124,5 @@
     "title": "Computer Science Notes",
     "section": "Datatypes",
     "text": "Datatypes\nint\nshort\nlong\nfloat\ndouble\nlong double\nbool\n#include &lt;iostreme&gt;\nusing names"
-  },
-  {
-    "objectID": "notes/chapter_7.html#heap-memory",
-    "href": "notes/chapter_7.html#heap-memory",
-    "title": "Chapter 7 and Chapter 11",
-    "section": "#### Heap Memory",
-    "text": "#### Heap Memory"
   }
 ]
