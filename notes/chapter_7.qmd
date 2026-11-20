@@ -115,11 +115,11 @@ Why do we need to know address of data? <br>
 -   
 
 How to keep track of memory address? <br>
--   memory adrres typically not knowable at compile-time
--   rather, they are kind of data: integers
--   **pointer variable**: stores **pointervalue**, stores a memory address
-    -   get value at that address with `*`
-    -   difference from reference variable, bc reference variable holds value at that memory address whereas pointer variable holds just the memory address of that variable
+-   memory adrres typically not knowable at compile-time <br>
+-   rather, they are kind of data: integers <br>
+-   **pointer variable**: stores **pointervalue**, stores a memory address <br>
+    -   get value at that address with `*` <br>
+    -   difference from reference variable, bc reference variable holds value at that memory address whereas pointer variable holds just the memory address of that variable <br>
 
 #### Pointer Variable Declaration
 -   pointer variables must be declared
@@ -158,3 +158,262 @@ cout << *p;
 -   arrays = special case of **pointer arithmetic**
 -   pointer variables in data type
 -   so arithmetic jumps ahread however many bytes the index should be
+
+### How doe pointers work?
+#### Initializing pointers
+-   pointers = way to access data indirectly
+-   all variables must be initialized before use
+    -   pointers are variables, so much be initialized first
+```cpp
+int x = 10, y;
+cout << y << endl; 
+//dont know what y will be
+int *p = &x /*p gets memory address of x*/, *q; //q pointer is undefined
+//note astrix up here is pointing
+//pointers to integers, holding memory address
+// don't know what q is going to print
+cout << *p << " " << *q; //note the astrix down here is derefencing variable
+```
+- What happens if we try to assign value to memory address?
+```cpp
+*q = x;
+```
+    -   assigning a variable doesn't automatically assign its address
+    -   this could overwrite something important 
+
+-   <u>safe value</u>: a zero value, can use this to initialize a pointer value when don't have value want to use yet
+-   use `nullptr` to convey 0
+
+```cpp
+string *next_word = nullptr;
+```
+#### Comparing Pointers
+-   acutally just comparing memory addresses
+-   CAN use comparison operators between pointers (>, <, >=, <=, ==, !=)
+-   helps determine if have two distinct objects or if variable holds same object 
+    -   saw similar concept within assignment overload
+-   `nullptr` = 0, this it is false
+-   testing if p holds a value 
+```cpp
+/* assuming p was declared beforehand in this form 
+int x = 6;
+int* p = nullptr or int* p = &x;
+NOTE: int *p also valid why to write, but not as modern
+*/
+if (p) {}
+```
+-   good for compound if statements
+```cpp
+if (p && *p >5) {}
+```
+-   above = example of short circuiting
+-   working with name of pointer variable means working with the memory address
+-   working with *name of pointer variable means working with value stores at that address
+
+### What can we do with pointer?
+-   advantages to knowing address of data
+    -   manipulating memory at the 'nearby' address
+    -   [sharing address beyond the scope of its identifier](#sharing-address-beyond-the scope-of-its-identifier)
+    -   [breaking the connection between memory ownership and variable scope](#breaking-the-connection-between-memory-ownership-and-variable-scope)
+
+#### Memory addresses and arrays
+-   with pointer can access data in array and other data within based on relative position
+-   arrays technically pointers to first item in array
+-   if have `numbers[0]` could derefence to `*numbers`
+-   could also use `*(numbers + 1)` to access neighboring items
+-   <u>pointer arithmetic</u>: process of using pointers to access data in neighboring position
+-   SHOULD NOT use pointer arithmetic instead of [] operator for arrays
+-   this use case not useful for COSC-1020
+
+#### Sharing address beyond the scope of its identifier
+-   remember: can pass data across functions with parameters
+    -   when variable passed through function as value, function makes independent copy of with own space in memory of that data
+-   Remember: can use pass by reference to avoid making full new copy
+-   Recall example from above, but here we will use reference variables
+```cpp
+#include <iostream>
+using namespace std;
+
+void swap(int& a, int& b) {
+int temp = a; 
+a = b;
+b = temp;
+}
+
+int main() {
+int x = 5;
+int y = 10;
+cout << "Before: x = " << x << ", y = " << y << endl;
+swap(x, y);
+cout << "After: x = " << x << ", y = " << y << endl;
+return 0;
+}
+```
+
+-   Now, what does it look like with pointer variables?
+```cpp
+#include <iostream>
+using namespace std;
+
+void swap(int* a, int* b) {
+int temp = a; 
+*a = *b;
+*b = temp;
+}
+
+int main() {
+int x = 5;
+int y = 10;
+cout << "Before: x = " << x << ", y = " << y << endl;
+swap(&x, &y);
+cout << "After: x = " << x << ", y = " << y << endl;
+return 0;
+}
+```
+#### Importance of pointers
+-   reference variables function as a sort of constant pointer -- can't ever update their memory address
+-   reference variables generally easier to use
+-   pointers, however, came first!
+-   pointers = closely related to arrays
+-   can be re-pointed when needed
+
+### Breaking the connection between memory ownership and variable scope 
+#### Looking at the function stack
+-   see slides for function call stack
+-   calling function adds new frame to stack
+-   subsequent new stacks stacked on top of original
+-   returning a function removes from that stack and clears space <br>
+Pros <br>
+- stack variables easy to use and fast to access <br>
+Cons <br>
+- stack variables have fixed lifetimes <br>
+- stack vaiable sizes must be known at compile time <br>
+
+#### Heap Memory
+-   RAM consists of two parts: stack memory and heap memory
+-   want memory 'on demand'
+-   a bit slower than stack memory (ie. less efficent than accessing local variables)
+-   more space available on heap than stack
+
+-   **Stack Memory**
+    -   managed automaticalled
+    -   guaranteed allocation*
+    -   direct access through variables
+
+-   **Heap Memory**
+    -   managed manually
+        -   alocated and freed by program
+    -   allocation not guaranteed
+
+#### Dynamic memory allocation
+-   <u>dynamic memory allocation</u>
+    -   access memory with `new` operator
+    -   provide type information to operator
+    -   do not provide an identifier for this memory
+
+```cpp
+#include <string>
+
+// allocating memory for variables
+new int;
+new float;
+new string;
+
+//allocating memory for multiple values using type and count
+new int[5];
+new float[12];
+new string[13];
+```
+
+-   new operator returns a memory address
+-   need to remember addess in order to acces the memory
+```cpp
+string *string_ptr = new string;
+char *char_ptr = new char;
+```
+-   pointers are the only way to work with memory on the heap
+
+#### Avoid losing memory
+-   having data on the heap leaves potential for varaible to be lost
+```cpp
+int *i_ptr = new int; // memory A
+*i_ptr = 27;
+
+int *j_ptr = i_ptr; //memory B
+i_ptr = 13; // stores 13 @ memory B
+j_ptr = 17; // stores 17 @ A
+
+i_ptr = new int; //memory c
+//no longer have pointer to B
+```
+-   if lose memory like lose B here, can't release memory or access it
+-   therefore programmer in charge of memory management = <u>manual management</u>
+-   <u>memory leak</u>: when request memory that you don't properly free
+
+#### Releasing memory
+-   release control of dynamic memory with operator `delete`
+    -   takes currently allocated memory and frees
+    -   must provide address information to the operator
+-   release memory for a single use vallue
+```cpp
+//assume that string_ptr has already been defined and intiialized
+delete string_ptr;
+```
+-   releasing memory for multiple values using `delete []`
+```cpp
+delete [] char_array;
+```
+-   note: if had done so without [], would have just deallocated memory for the first item in the array
+
+-   `delete` does NOT delete the pointer name, just releases the memory address that it is associated with
+    -   point variable's value also not changed
+    -   so now pointing to somewhere that no longer want to use
+-   <u>dangling pointer</u>: pointer variable whose value represents a memory you don't control
+    -   when pointer still pointing to a memory address that has been released using `delete`
+-   TO AVOID: reassign point to `nullptr`
+-   Basic rules for safe memory usage
+    -   ALL `new` must be paired with one `new`
+    -  use `delete` onlt once; `delete` only for deallocating memory on the heap
+    -   always reassign to `nullptr` when use `delete`
+
+#### Returning pointers from funcionts
+-   Remember: funcionts can return by value, by reference, or pointer values
+-   could a pointer to a dynamically allocated address
+    -   pro: value's lifetime not connected to funciton call
+    -   pro: address can be stored and used by calling scope
+    -   con: function is abdicating responsiility for freeing that memory (caller must remember to save value and delete it later) --> memory leak if forgotten!
+
+#### Shallow Copies
+-   two objects refer to the same memory
+    -   this occurs when a pointer is an attribute of a class and a copy of an object of type class is created
+-   <u>deep copy</u>: two objects are independent 
+    -   must allocate new memory for new object
+-   therefore, need three things:
+    -   use custom copy constructor
+    -   use custom assignpent operator overload
+    -   use cutsotm destructor
+### Pointers to Objects and Structures
+-   pointer variable type exists for each variable tyoe
+    -   every primitive type, enumerated type, and class type
+#### Accessing members through pointers
+-  need to use <u>structure pointer operator</u>: `->` to access members of an object via a pointer to the object
+    - note: this object is on the heap?
+-   `->` is used when pointer is on the left side
+-   using `new` with a classtype does two things:
+    -   allcoates memory to store new object and incokes constructor
+```cpp
+complex *p_c = new complex; //default c'tor
+complex *p_c = new complex(3,4); //c'tor with params
+complex *p_c = new complex(*p_c); //copy constructor 
+complex *p_c = new complex[10]; // creates array
+```
+-   this is allocating on the heap:
+    -   the heap is dynamic in size
+    -   want pointer to last for longer
+    -   no fixed size
+
+#### Destructing dynamicall allocated objects
+
+```cpp
+delete p_c; //runs destructor on *p_c for cleanup
+```

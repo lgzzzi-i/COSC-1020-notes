@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Lila Gizzie">
-<meta name="dcterms.date" content="2026-11-11">
+<meta name="dcterms.date" content="2026-11-18">
 
 <title>Chapter 7 and Chapter 11 – Computer Science Notes</title>
 <style>
@@ -161,6 +161,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#overloading-stream-extraction" id="toc-overloading-stream-extraction" class="nav-link" data-scroll-target="#overloading-stream-extraction">Overloading stream extraction</a></li>
   <li><a href="#lab-4-notes" id="toc-lab-4-notes" class="nav-link" data-scroll-target="#lab-4-notes">Lab 4 Notes</a></li>
   <li><a href="#pointer" id="toc-pointer" class="nav-link" data-scroll-target="#pointer">Pointer</a></li>
+  <li><a href="#how-doe-pointers-work" id="toc-how-doe-pointers-work" class="nav-link" data-scroll-target="#how-doe-pointers-work">How doe pointers work?</a></li>
+  <li><a href="#what-can-we-do-with-pointer" id="toc-what-can-we-do-with-pointer" class="nav-link" data-scroll-target="#what-can-we-do-with-pointer">What can we do with pointer?</a></li>
+  <li><a href="#breaking-the-connection-between-memory-ownership-and-variable-scope" id="toc-breaking-the-connection-between-memory-ownership-and-variable-scope" class="nav-link" data-scroll-target="#breaking-the-connection-between-memory-ownership-and-variable-scope">Breaking the connection between memory ownership and variable scope</a></li>
   </ul>
 </nav>
     </div>
@@ -186,7 +189,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 11, 2026</p>
+      <p class="date">November 18, 2026</p>
     </div>
   </div>
   
@@ -309,7 +312,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li></li>
 <li></li>
 </ul>
-<p>How to keep track of memory address? <br> - memory adrres typically not knowable at compile-time - rather, they are kind of data: integers - <strong>pointer variable</strong>: stores <strong>pointervalue</strong>, stores a memory address - get value at that address with <code>*</code> - difference from reference variable, bc reference variable holds value at that memory address whereas pointer variable holds just the memory address of that variable</p>
+<p>How to keep track of memory address? <br> - memory adrres typically not knowable at compile-time <br> - rather, they are kind of data: integers <br> - <strong>pointer variable</strong>: stores <strong>pointervalue</strong>, stores a memory address <br> - get value at that address with <code>*</code> <br> - difference from reference variable, bc reference variable holds value at that memory address whereas pointer variable holds just the memory address of that variable <br></p>
 <section id="pointer-variable-declaration" class="level4">
 <h4 class="anchored" data-anchor-id="pointer-variable-declaration">Pointer Variable Declaration</h4>
 <ul>
@@ -346,6 +349,328 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>pointer variables in data type</li>
 <li>so arithmetic jumps ahread however many bytes the index should be</li>
 </ul>
+</section>
+</section>
+<section id="how-doe-pointers-work" class="level3">
+<h3 class="anchored" data-anchor-id="how-doe-pointers-work">How doe pointers work?</h3>
+<section id="initializing-pointers" class="level4">
+<h4 class="anchored" data-anchor-id="initializing-pointers">Initializing pointers</h4>
+<ul>
+<li>pointers = way to access data indirectly</li>
+<li>all variables must be initialized before use
+<ul>
+<li>pointers are variables, so much be initialized first</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> x <span class="op">=</span> <span class="dv">10</span><span class="op">,</span> y<span class="op">;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> y <span class="op">&lt;&lt;</span> endl<span class="op">;</span> </span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">//dont know what y will be</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>p <span class="op">=</span> <span class="op">&amp;</span>x <span class="co">/*p gets memory address of x*/</span><span class="op">,</span> <span class="op">*</span>q<span class="op">;</span> <span class="co">//q pointer is undefined</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co">//note astrix up here is pointing</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">//pointers to integers, holding memory address</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">// don't know what q is going to print</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="op">*</span>p <span class="op">&lt;&lt;</span> <span class="st">" "</span> <span class="op">&lt;&lt;</span> <span class="op">*</span>q<span class="op">;</span> <span class="co">//note the astrix down here is derefencing variable</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li>What happens if we try to assign value to memory address?</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="op">*</span>q <span class="op">=</span> x<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>-   assigning a variable doesn't automatically assign its address
+-   this could overwrite something important </code></pre>
+<ul>
+<li><u>safe value</u>: a zero value, can use this to initialize a pointer value when don’t have value want to use yet</li>
+<li>use <code>nullptr</code> to convey 0</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>string <span class="op">*</span>next_word <span class="op">=</span> <span class="kw">nullptr</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="comparing-pointers" class="level4">
+<h4 class="anchored" data-anchor-id="comparing-pointers">Comparing Pointers</h4>
+<ul>
+<li>acutally just comparing memory addresses</li>
+<li>CAN use comparison operators between pointers (&gt;, &lt;, &gt;=, &lt;=, ==, !=)</li>
+<li>helps determine if have two distinct objects or if variable holds same object
+<ul>
+<li>saw similar concept within assignment overload</li>
+</ul></li>
+<li><code>nullptr</code> = 0, this it is false</li>
+<li>testing if p holds a value</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* assuming p was declared beforehand in this form </span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">int x = 6;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">int* p = nullptr or int* p = &amp;x;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="al">NOTE</span><span class="co">: int *p also valid why to write, but not as modern</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co">*/</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>p<span class="op">)</span> <span class="op">{}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>good for compound if statements</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>p <span class="op">&amp;&amp;</span> <span class="op">*</span>p <span class="op">&gt;</span><span class="dv">5</span><span class="op">)</span> <span class="op">{}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>above = example of short circuiting</li>
+<li>working with name of pointer variable means working with the memory address</li>
+<li>working with *name of pointer variable means working with value stores at that address</li>
+</ul>
+</section>
+</section>
+<section id="what-can-we-do-with-pointer" class="level3">
+<h3 class="anchored" data-anchor-id="what-can-we-do-with-pointer">What can we do with pointer?</h3>
+<ul>
+<li>advantages to knowing address of data
+<ul>
+<li>manipulating memory at the ‘nearby’ address</li>
+<li><a href="#sharing-address-beyond-the%20scope-of-its-identifier">sharing address beyond the scope of its identifier</a></li>
+<li><a href="#breaking-the-connection-between-memory-ownership-and-variable-scope">breaking the connection between memory ownership and variable scope</a></li>
+</ul></li>
+</ul>
+<section id="memory-addresses-and-arrays" class="level4">
+<h4 class="anchored" data-anchor-id="memory-addresses-and-arrays">Memory addresses and arrays</h4>
+<ul>
+<li>with pointer can access data in array and other data within based on relative position</li>
+<li>arrays technically pointers to first item in array</li>
+<li>if have <code>numbers[0]</code> could derefence to <code>*numbers</code></li>
+<li>could also use <code>*(numbers + 1)</code> to access neighboring items</li>
+<li><u>pointer arithmetic</u>: process of using pointers to access data in neighboring position</li>
+<li>SHOULD NOT use pointer arithmetic instead of [] operator for arrays</li>
+<li>this use case not useful for COSC-1020</li>
+</ul>
+</section>
+<section id="sharing-address-beyond-the-scope-of-its-identifier" class="level4">
+<h4 class="anchored" data-anchor-id="sharing-address-beyond-the-scope-of-its-identifier">Sharing address beyond the scope of its identifier</h4>
+<ul>
+<li>remember: can pass data across functions with parameters
+<ul>
+<li>when variable passed through function as value, function makes independent copy of with own space in memory of that data</li>
+</ul></li>
+<li>Remember: can use pass by reference to avoid making full new copy</li>
+<li>Recall example from above, but here we will use reference variables</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> swap<span class="op">(</span><span class="dt">int</span><span class="op">&amp;</span> a<span class="op">,</span> <span class="dt">int</span><span class="op">&amp;</span> b<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> temp <span class="op">=</span> a<span class="op">;</span> </span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> b<span class="op">;</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> temp<span class="op">;</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> x <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> y <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">"Before: x = "</span> <span class="op">&lt;&lt;</span> x <span class="op">&lt;&lt;</span> <span class="st">", y = "</span> <span class="op">&lt;&lt;</span> y <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>swap<span class="op">(</span>x<span class="op">,</span> y<span class="op">);</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">"After: x = "</span> <span class="op">&lt;&lt;</span> x <span class="op">&lt;&lt;</span> <span class="st">", y = "</span> <span class="op">&lt;&lt;</span> y <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Now, what does it look like with pointer variables?</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> swap<span class="op">(</span><span class="dt">int</span><span class="op">*</span> a<span class="op">,</span> <span class="dt">int</span><span class="op">*</span> b<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> temp <span class="op">=</span> a<span class="op">;</span> </span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="op">*</span>a <span class="op">=</span> <span class="op">*</span>b<span class="op">;</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="op">*</span>b <span class="op">=</span> temp<span class="op">;</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> x <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> y <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">"Before: x = "</span> <span class="op">&lt;&lt;</span> x <span class="op">&lt;&lt;</span> <span class="st">", y = "</span> <span class="op">&lt;&lt;</span> y <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>swap<span class="op">(&amp;</span>x<span class="op">,</span> <span class="op">&amp;</span>y<span class="op">);</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">"After: x = "</span> <span class="op">&lt;&lt;</span> x <span class="op">&lt;&lt;</span> <span class="st">", y = "</span> <span class="op">&lt;&lt;</span> y <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="importance-of-pointers" class="level4">
+<h4 class="anchored" data-anchor-id="importance-of-pointers">Importance of pointers</h4>
+<ul>
+<li>reference variables function as a sort of constant pointer – can’t ever update their memory address</li>
+<li>reference variables generally easier to use</li>
+<li>pointers, however, came first!</li>
+<li>pointers = closely related to arrays</li>
+<li>can be re-pointed when needed</li>
+</ul>
+</section>
+</section>
+<section id="breaking-the-connection-between-memory-ownership-and-variable-scope" class="level3">
+<h3 class="anchored" data-anchor-id="breaking-the-connection-between-memory-ownership-and-variable-scope">Breaking the connection between memory ownership and variable scope</h3>
+<section id="looking-at-the-function-stack" class="level4">
+<h4 class="anchored" data-anchor-id="looking-at-the-function-stack">Looking at the function stack</h4>
+<ul>
+<li>see slides for function call stack</li>
+<li>calling function adds new frame to stack</li>
+<li>subsequent new stacks stacked on top of original</li>
+<li>returning a function removes from that stack and clears space <br> Pros <br></li>
+<li>stack variables easy to use and fast to access <br> Cons <br></li>
+<li>stack variables have fixed lifetimes <br></li>
+<li>stack vaiable sizes must be known at compile time <br></li>
+</ul>
+</section>
+<section id="heap-memory" class="level4">
+<h4 class="anchored" data-anchor-id="heap-memory">Heap Memory</h4>
+<ul>
+<li><p>RAM consists of two parts: stack memory and heap memory</p></li>
+<li><p>want memory ‘on demand’</p></li>
+<li><p>a bit slower than stack memory (ie. less efficent than accessing local variables)</p></li>
+<li><p>more space available on heap than stack</p></li>
+<li><p><strong>Stack Memory</strong></p>
+<ul>
+<li>managed automaticalled</li>
+<li>guaranteed allocation*</li>
+<li>direct access through variables</li>
+</ul></li>
+<li><p><strong>Heap Memory</strong></p>
+<ul>
+<li>managed manually
+<ul>
+<li>alocated and freed by program</li>
+</ul></li>
+<li>allocation not guaranteed</li>
+</ul></li>
+</ul>
+</section>
+<section id="dynamic-memory-allocation" class="level4">
+<h4 class="anchored" data-anchor-id="dynamic-memory-allocation">Dynamic memory allocation</h4>
+<ul>
+<li><u>dynamic memory allocation</u>
+<ul>
+<li>access memory with <code>new</code> operator</li>
+<li>provide type information to operator</li>
+<li>do not provide an identifier for this memory</li>
+</ul></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co">// allocating memory for variables</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="dt">int</span><span class="op">;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="dt">float</span><span class="op">;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> string<span class="op">;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="co">//allocating memory for multiple values using type and count</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="dt">int</span><span class="op">[</span><span class="dv">5</span><span class="op">];</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="dt">float</span><span class="op">[</span><span class="dv">12</span><span class="op">];</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> string<span class="op">[</span><span class="dv">13</span><span class="op">];</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>new operator returns a memory address</li>
+<li>need to remember addess in order to acces the memory</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>string <span class="op">*</span>string_ptr <span class="op">=</span> <span class="kw">new</span> string<span class="op">;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> <span class="op">*</span>char_ptr <span class="op">=</span> <span class="kw">new</span> <span class="dt">char</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>pointers are the only way to work with memory on the heap</li>
+</ul>
+</section>
+<section id="avoid-losing-memory" class="level4">
+<h4 class="anchored" data-anchor-id="avoid-losing-memory">Avoid losing memory</h4>
+<ul>
+<li>having data on the heap leaves potential for varaible to be lost</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>i_ptr <span class="op">=</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">;</span> <span class="co">// memory A</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="op">*</span>i_ptr <span class="op">=</span> <span class="dv">27</span><span class="op">;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="op">*</span>j_ptr <span class="op">=</span> i_ptr<span class="op">;</span> <span class="co">//memory B</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>i_ptr <span class="op">=</span> <span class="dv">13</span><span class="op">;</span> <span class="co">// stores 13 @ memory B</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>j_ptr <span class="op">=</span> <span class="dv">17</span><span class="op">;</span> <span class="co">// stores 17 @ A</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>i_ptr <span class="op">=</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">;</span> <span class="co">//memory c</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="co">//no longer have pointer to B</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>if lose memory like lose B here, can’t release memory or access it</li>
+<li>therefore programmer in charge of memory management = <u>manual management</u></li>
+<li><u>memory leak</u>: when request memory that you don’t properly free</li>
+</ul>
+</section>
+<section id="releasing-memory" class="level4">
+<h4 class="anchored" data-anchor-id="releasing-memory">Releasing memory</h4>
+<ul>
+<li>release control of dynamic memory with operator <code>delete</code>
+<ul>
+<li>takes currently allocated memory and frees</li>
+<li>must provide address information to the operator</li>
+</ul></li>
+<li>release memory for a single use vallue</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co">//assume that string_ptr has already been defined and intiialized</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="kw">delete</span> string_ptr<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>releasing memory for multiple values using <code>delete []</code></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">delete</span> <span class="op">[]</span> char_array<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><p>note: if had done so without [], would have just deallocated memory for the first item in the array</p></li>
+<li><p><code>delete</code> does NOT delete the pointer name, just releases the memory address that it is associated with</p>
+<ul>
+<li>point variable’s value also not changed</li>
+<li>so now pointing to somewhere that no longer want to use</li>
+</ul></li>
+<li><p><u>dangling pointer</u>: pointer variable whose value represents a memory you don’t control</p>
+<ul>
+<li>when pointer still pointing to a memory address that has been released using <code>delete</code></li>
+</ul></li>
+<li><p>TO AVOID: reassign point to <code>nullptr</code></p></li>
+<li><p>Basic rules for safe memory usage</p>
+<ul>
+<li>ALL <code>new</code> must be paired with one <code>new</code></li>
+<li>use <code>delete</code> onlt once; <code>delete</code> only for deallocating memory on the heap</li>
+<li>always reassign to <code>nullptr</code> when use <code>delete</code></li>
+</ul></li>
+</ul>
+</section>
+<section id="returning-pointers-from-funcionts" class="level4">
+<h4 class="anchored" data-anchor-id="returning-pointers-from-funcionts">Returning pointers from funcionts</h4>
+<ul>
+<li>Remember: funcionts can return by value, by reference, or pointer values</li>
+<li>could a pointer to a dynamically allocated address
+<ul>
+<li>pro: value’s lifetime not connected to funciton call</li>
+<li>pro: address can be stored and used by calling scope</li>
+<li>con: function is abdicating responsiility for freeing that memory (caller must remember to save value and delete it later) –&gt; memory leak if forgotten!</li>
+</ul></li>
+</ul>
+</section>
+<section id="shallow-copies" class="level4">
+<h4 class="anchored" data-anchor-id="shallow-copies">Shallow Copies</h4>
+<ul>
+<li>two objects refer to the same memory
+<ul>
+<li>this occurs when a pointer is an attribute of a class and a copy of an object of type class is created</li>
+</ul></li>
+<li><u>deep copy</u>: two objects are independent
+<ul>
+<li>must allocate new memory for new object</li>
+</ul></li>
+<li>therefore, need three things:
+<ul>
+<li>use custom copy constructor</li>
+<li>use custom assignpent operator overload</li>
+<li>use cutsotm destructor ### Pointers to Objects and Structures</li>
+</ul></li>
+<li>pointer variable type exists for each variable tyoe
+<ul>
+<li>every primitive type, enumerated type, and class type #### Accessing members through pointers</li>
+</ul></li>
+<li>need to use <u>structure pointer operator</u>: <code>-&gt;</code> to access members of an object via a pointer to the object
+<ul>
+<li>note: this object is on the heap?</li>
+</ul></li>
+<li><code>-&gt;</code> is used when pointer is on the left side</li>
+<li>using <code>new</code> with a classtype does two things:
+<ul>
+<li>allcoates memory to store new object and incokes constructor</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>complex <span class="op">*</span>p_c <span class="op">=</span> <span class="kw">new</span> complex<span class="op">;</span> <span class="co">//default c'tor</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>complex <span class="op">*</span>p_c <span class="op">=</span> <span class="kw">new</span> complex<span class="op">(</span><span class="dv">3</span><span class="op">,</span><span class="dv">4</span><span class="op">);</span> <span class="co">//c'tor with params</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>complex <span class="op">*</span>p_c <span class="op">=</span> <span class="kw">new</span> complex<span class="op">(*</span>p_c<span class="op">);</span> <span class="co">//copy constructor </span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>complex <span class="op">*</span>p_c <span class="op">=</span> <span class="kw">new</span> complex<span class="op">[</span><span class="dv">10</span><span class="op">];</span> <span class="co">// creates array</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li>this is allocating on the heap:
+<ul>
+<li>the heap is dynamic in size</li>
+<li>want pointer to last for longer</li>
+<li>no fixed size</li>
+</ul></li>
+</ul>
+</section>
+<section id="destructing-dynamicall-allocated-objects" class="level4">
+<h4 class="anchored" data-anchor-id="destructing-dynamicall-allocated-objects">Destructing dynamicall allocated objects</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">delete</span> p_c<span class="op">;</span> <span class="co">//runs destructor on *p_c for cleanup</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
