@@ -1,0 +1,232 @@
+---
+title: "Chapter XXX"
+author: "Lila Gizzie"
+date: Nov. 23, 2026
+format:
+    html:
+        toc: True
+        toc-depth: 3
+---
+
+[Final, not midterm]
+
+# Linked Lists
+### Abstractions
+-   defined by behaviors
+-   abstractions independent of programming language and the underlying logic
+-   <u> ADT </u>: abscract data types, mathematical models, behaviors they present (and thei efficiencies)
+    -   doesn't matter how data is respresented or how standard operations are performed
+    -   DESIGN choice
+    -   ex. vector!
+        -   advantage: in-place reads (via index)
+        -   disadvantage: adding + removing difficult (except for the end)
+        -   `#include <vector>` means ADT
+-   <u>data structures</u>: implementation of the ADT
+    -   how values arranged in memory, how accessed, used or changed, how efficiently these steps can happen
+    -   IMPLEMENTATION choice
+    -   ex. array! 
+        -   advantage: random access
+        -   the implementation of a vector
+- need to strategically choose what data structure best fits your ADT
+    -   done when building new class!!
+
+### Linked List
+-   arrays are static memory data structure
+-   need to use **dynamic** memory
+-   just need to remember first location, then can easily move between elements of sequence
+-   <u> Linked Lists </u> sequential like an array
+    -   dynamic in size
+    -   will never have extra space and can't run out of space (theoretically)
+-   <u>node</u>: holds single calue from list and pointer to location of next piece of data
+
+
+### Naming
+-   <u>head pointer</u>: use identifier `head` to point to first element in sequence
+    -   if empty list, make `head` = `nullptr`
+-   <u>next pointer </u>: `next` which is pointer variable pointing to next member of the list
+    -   can point to node of a (sub)list
+    -   cn point to an empy list, if end of list
+-   <u>recursive data structure</u>
+
+
+### Importance
+-   easy insert and remove
+    -   can add new node at any point by 'rewiring' the list (ie. just need to change the pointers)
+-   whwnever using `new` allocated memroy randomly on the heap, which means the nodes are distributed randomly throughout the heap and not next to eachother like an array
+
+## Designing linked list Node
+-   each linked list node is dynamicall allocated
+    -   use new to get a note
+    -   use delete to ger rid of node
+
+### 'Self' list node
+-   list node is the data value
+    -    give your existing class a next pointer
+-   less reusable than container list nodes
+
+-   PROJECT 5
+
+```cpp
+class LinkedList{
+    private:
+        LinkedListNode* head;
+
+    public:
+};
+```
+
+### Container List Nodes
+-   list node has a data value
+    -   ex. a member variable which is an object
+    -   node jobs doesn't depend on type of data it stores
+```cpp
+class LinkedListNode{
+    private:
+        double value; //here is the attibute for the value in the node
+        LinkedListNode* next;
+    public:
+
+};
+```
+
+## Linked List Operations
+
+### Traverse a linked list
+-   printing every value in list
+-   search for particular value
+-   like for loop with array
+
+```cpp
+Node *current = head;
+while (current != nullptr){
+    current = current->next;
+}
+```
+
+### Add to List
+-   dynamically allcoate node
+-   decide where to put new node
+-   relink the list to add new node
+    -   predecessor must be updated
+    -   new node must point to successor
+
+```cpp
+LinkedListNode* newNode = new LinkedListNode;
+
+newNode->next = head;
+head = newNode; //if did this in opposite direction, would lose access to head data first, which is leak
+```
+
+-   adding to a linked list at the back
+    -   need to traverse
+
+```cpp
+LinkedListNode* newNode = new LinkedListNode;;
+newNode->next = nullptr; //bc going at end of list
+
+LinkedListNode* crrent = head;
+
+while (current->next != nullptr){
+    current = current->next;
+}
+current->next = newNode;
+// this while loop stops at last item, rather than falling off of the back of the list
+```
+
+- adding to the middle
+    -   need to traverse AND reassign pointers
+
+```cpp
+// assume 0<index<size
+LinkedListNode* newNode = new LinkedListNode;
+
+LinkedListNode* predecessor = head;
+for (int i = 0; i<index-1; i++){
+    predecessor = predecessor->next
+}
+
+newNode->next = predecessor->next;
+predessor->next = newNode; //need this order to avoid leaking data!! (same as above)
+
+```
+-   <u>sentinel node</u>: dummy node, not holding data, can have head point to this so always pointing to not a nullptr (optional)
+
+### Remove from List
+1. find node
+2. unlink
+3. deallocate original first node
+
+-   removing from beginning
+
+```cpp
+LinkedListNode* toRemove;
+
+toRemove = head; //toRemove points to A
+
+head = head->next; //head points to B
+
+delete toRemove; //deallocating A
+toRemove = nullptr;
+```
+-   removing from middle/back
+
+```cpp
+// assume 0<index<size
+LinkedListNode* toRemove;
+LinkedListNode* predecessor = head;
+for (int i = 0; i < index-1; i++){
+    predecessor = predecessor->next;
+}
+
+toRemove = predecessor->next;//toRemove pointing at 
+predecessor->next = toRemove->next;
+delete roRemovel
+toRemove = nullptr;
+```
+### Remove All Nodes
+
+-   clearing from back
+
+```cpp
+while(head != nullptr){
+    pred = head;
+    if(pred->next !=nullptr){//if list is 2+ nodes
+        curr = pred->net;
+        while(curr->next !=nullptr){
+            pred = curr;
+            curr = curr->next; 
+        }
+        pred->next = nullptr;
+        delete curr;
+    } else {
+        delete //not finished here
+    }
+    //VERY CONVOLUTED!!!!
+}
+```
+
+-   clear from front
+-   simper
+
+```cpp
+while (head !=nullptr){
+    toRemove = head;
+    head = head->next;
+    delete toRemove;
+}
+```
+## Variation of Linked Lists
+
+-   singly linked lists
+-   traversing can only go one direction and each node only has one pointer
+-   doubly-linked list
+    -   can traverse forwards or backwards thus each node has two pointers
+    -   costs: needs double the memory
+- circly linked list
+    -   last node points to first node
+    -   costs: no endpoint, thus lose recursive nature
+
+## Midterm
+-   functions, class and objects, and pointers
+-   multiple choice, TF, coding, short non-coding question
+-   both side cheet sheet

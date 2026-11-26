@@ -1,7 +1,7 @@
 ---
 title: "Chapter 7 and Chapter 11"
 author: "Lila Gizzie"
-date: today
+date: Nov. 19, 2026
 ---
 
 ### Declaring stream insertion overload
