@@ -15,3 +15,5 @@ title: "Computer Science I •• COSC-1020 - Fall 2026"
 [Chapter 6](notes//chapter_6.ipynb) 
 
 [Introduction to Classes (Chapter 7, Chapter 11)](notes/chapter_7.qmd)
+
+[Linked Lists](notes/chapter_10.qmd)
